@@ -294,18 +294,20 @@ shared_examples_for 'xdmod::config' do |_facts|
       content = catalogue.resource('file', '/etc/xdmod/resource_specs.json').send(:parameters)[:content]
       value = JSON.parse(content)
       expected = [
-        'resource' => 'example',
-        'start_date' => nil,
-        'end_date' => nil,
-        'processors' => 2,
-        'nodes' => 1,
-        'ppn' => 2,
-        'cpu_node_count' => nil,
-        'cpu_ppn' => nil,
-        'cpu_processor_count' => nil,
-        'gpu_node_count' => 0,
-        'gpu_ppn' => 0,
-        'gpu_processor_count' => 0,
+        {
+          'resource' => 'example',
+          'start_date' => nil,
+          'end_date' => nil,
+          'processors' => 2,
+          'nodes' => 1,
+          'ppn' => 2,
+          'cpu_node_count' => nil,
+          'cpu_ppn' => nil,
+          'cpu_processor_count' => nil,
+          'gpu_node_count' => 0,
+          'gpu_ppn' => 0,
+          'gpu_processor_count' => 0,
+        },
       ]
       expect(value).to eq(expected)
     end
@@ -362,11 +364,13 @@ shared_examples_for 'xdmod::config' do |_facts|
       value = JSON.parse(content)
       expected = {
         'resources' => [
-          'resource' => 'example',
-          'resource_id' => 1,
-          'enabled' => true,
-          'datasetmap' => 'pcp',
-          'hardware' => { 'gpfs' => '' },
+          {
+            'resource' => 'example',
+            'resource_id' => 1,
+            'enabled' => true,
+            'datasetmap' => 'pcp',
+            'hardware' => { 'gpfs' => '' },
+          },
         ],
       }
       expect(value).to eq(expected)
@@ -431,12 +435,14 @@ shared_examples_for 'xdmod::config' do |_facts|
         value = JSON.parse(content)
         expected = {
           'resources' => [
-            'resource' => 'example',
-            'resource_id' => 1,
-            'collection' => 'resource_1',
-            'enabled' => true,
-            'datasetmap' => 'pcp',
-            'hardware' => { 'gpfs' => '' },
+            {
+              'resource' => 'example',
+              'resource_id' => 1,
+              'collection' => 'resource_1',
+              'enabled' => true,
+              'datasetmap' => 'pcp',
+              'hardware' => { 'gpfs' => '' },
+            },
           ],
         }
         expect(value).to eq(expected)

@@ -139,7 +139,7 @@ describe 'xdmod' do
 
           it do
             config_content = catalogue.resource('pcp::pmda', 'proc').send(:parameters)[:config_content]
-            expect(config_content).to match(my_fixture_read('hotproc'))
+            expect(config_content).to match(File.read('spec/fixtures/classes/xdmod/hotproc'))
           end
 
           context 'when pcp_pmlogger_date_path => true' do
