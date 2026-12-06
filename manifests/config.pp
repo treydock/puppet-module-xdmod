@@ -157,11 +157,11 @@ class xdmod::config {
       if $r['datasetmap_source'] {
         $datasetmap_name = basename($r['datasetmap_source'], '.js')
         ensure_resource('file', "/usr/share/xdmod/etl/js/config/supremm/dataset_maps/${datasetmap_name}.js", {
-            'ensure' => 'file',
-            'owner'  => 'root',
-            'group'  => 'root',
-            'mode'   => '0644',
-            'source' => $r['datasetmap_source'],
+          'ensure' => 'file',
+          'owner'  => 'root',
+          'group'  => 'root',
+          'mode'   => '0644',
+          'source' => $r['datasetmap_source'],
         })
         if ! $r['datasetmap'] {
           $_datasetmap = $datasetmap_name
@@ -298,14 +298,14 @@ class xdmod::config {
       $pi_column = undef
     }
     delete_undef_values({
-        'resource' => $r['resource'],
-        'name' => $r['name'],
-        'description' => $r['description'],
-        'resource_type' => $resource_type,
-        'resource_allocation_type' => $resource_allocation_type,
-        'pi_column' => $pi_column,
-        'timezone' => $r['timezone'],
-        'shared_jobs' => $r['shared_jobs'],
+      'resource' => $r['resource'],
+      'name' => $r['name'],
+      'description' => $r['description'],
+      'resource_type' => $resource_type,
+      'resource_allocation_type' => $resource_allocation_type,
+      'pi_column' => $pi_column,
+      'timezone' => $r['timezone'],
+      'shared_jobs' => $r['shared_jobs'],
     })
   }
   $ondemand_resource_specs = $xdmod::ondemand_resources.map |$r| {

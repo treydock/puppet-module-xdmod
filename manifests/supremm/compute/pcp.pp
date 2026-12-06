@@ -53,9 +53,9 @@ class xdmod::supremm::compute::pcp {
     group   => 'root',
     mode    => '0644',
     content => join([
-        '# File managed by Puppet',
-        '$PMCD_CONNECT_TIMEOUT=150; export PMCD_CONNECT_TIMEOUT',
-        '$PMCD_REQUEST_TIMEOUT=120; export PMCD_REQUEST_TIMEOUT',
+      '# File managed by Puppet',
+      '$PMCD_CONNECT_TIMEOUT=150; export PMCD_CONNECT_TIMEOUT',
+      '$PMCD_REQUEST_TIMEOUT=120; export PMCD_REQUEST_TIMEOUT',
     ], "\n"),
     require => Class['pcp::config'],
     notify  => Service['pmlogger'],

@@ -4,8 +4,9 @@
       set:
         - el8
         - ---el9
-      puppet:
-        - puppet8
+      openvox:
+        - openvox8
+        - openvox9
   acceptance_env_vars:
     GEOIP_USERID: '${{ secrets.GEOIP_USERID }}'
     GEOIP_LICENSEKEY: '${{ secrets.GEOIP_LICENSEKEY }}'
@@ -34,11 +35,15 @@ spec/acceptance/nodesets/debian-11.yml:
   delete: true
 spec/acceptance/nodesets/debian-12.yml:
   delete: true
+spec/acceptance/nodesets/debian-13.yml:
+  delete: true
 spec/acceptance/nodesets/ubuntu-2004.yml:
   delete: true
 spec/acceptance/nodesets/ubuntu-2204.yml:
   delete: true
 spec/acceptance/nodesets/ubuntu-2404.yml:
+  delete: true
+spec/acceptance/nodesets/ubuntu-2604.yml:
   delete: true
 Rakefile:
   extras:

@@ -19,7 +19,7 @@ Puppet::Type.newtype(:xdmod_portal_setting) do
       "\"#{v.to_s.strip}\""
     end
 
-    def is_to_s(currentvalue) # rubocop:disable Style/PredicateName
+    def is_to_s(currentvalue) # rubocop:disable Naming/PredicatePrefix
       if resource.secret?
         '[old secret redacted]'
       else
