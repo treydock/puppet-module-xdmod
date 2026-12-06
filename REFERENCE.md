@@ -171,6 +171,7 @@ The following parameters are available in the `xdmod` class:
 * [`supremm_prometheus_mapping`](#-xdmod--supremm_prometheus_mapping)
 * [`supremm_archive_out_dir`](#-xdmod--supremm_archive_out_dir)
 * [`supremm_cron_summarize_command`](#-xdmod--supremm_cron_summarize_command)
+* [`supremm_cron_summarize_args`](#-xdmod--supremm_cron_summarize_args)
 * [`use_pcp`](#-xdmod--use_pcp)
 * [`pcp_declare_method`](#-xdmod--pcp_declare_method)
 * [`pcp_resource`](#-xdmod--pcp_resource)
@@ -1066,6 +1067,14 @@ The path to summarize command for SUPREMM
 
 Default value: `undef`
 
+##### <a name="-xdmod--supremm_cron_summarize_args"></a>`supremm_cron_summarize_args`
+
+Data type: `Optional[String[1]]`
+
+Additional args to supremm summarize script
+
+Default value: `undef`
+
 ##### <a name="-xdmod--use_pcp"></a>`use_pcp`
 
 Data type: `Boolean`
@@ -1681,32 +1690,31 @@ Alias of
 
 ```puppet
 Struct[{
-    NotUndef[resource] => String[1],
-    Optional[enabled] => Boolean,
-    NotUndef[resource_id] => Integer,
-    Optional[collection] => String[1],
-    Optional[datasource] => Enum['pcp','prometheus'],
-    Optional[datasetmap] => String[1],
-    Optional[datasetmap_source] => Stdlib::Filesource,
-    Optional[hardware] => Struct[{
-        Optional[gpfs] => Variant[String, Array],
-        Optional[network] => Variant[String, Array],
-        Optional[mounts] => Hash,
-        Optional[block] => Variant[String, Array],
-        Optional[gpus] => Variant[String, Array],
-    }],
-    Optional[batchscript] => Struct[{
-        NotUndef[path] => Stdlib::Absolutepath,
-        Optional[timestamp_mode] => Enum['start','submit','end','none'],
-    }],
-    Optional[pcp_log_dir] => Stdlib::Unixpath,
-    Optional[hostname_mode] => Enum['fqdn','hostname'],
-    Optional[host_name_ext] => String[1],
-    Optional[fast_index] => Boolean,
-    Optional[timezone] => String,
-    Optional[prom_host] => String[1],
-    Optional[prom_user] => String[1],
-    Optional[prom_password] => String[1],
+  NotUndef[resource] => String[1],
+  Optional[enabled] => Boolean,
+  NotUndef[resource_id] => Integer,
+  Optional[collection] => String[1],
+  Optional[datasource] => Enum['pcp','prometheus'],
+  Optional[datasetmap] => String[1],
+  Optional[datasetmap_source] => Stdlib::Filesource,
+  Optional[hardware] => Struct[{
+    Optional[gpfs] => Variant[String, Array],
+    Optional[network] => Variant[String, Array],
+    Optional[mounts] => Hash,
+    Optional[block] => Variant[String, Array],
+    Optional[gpus] => Variant[String, Array],
+  }],
+  Optional[batchscript] => Struct[{
+    NotUndef[path] => Stdlib::Absolutepath,
+    Optional[timestamp_mode] => Enum['start','submit','end','none'],
+  }],
+  Optional[pcp_log_dir] => Stdlib::Unixpath,
+  Optional[hostname_mode] => Enum['fqdn','hostname'],
+  Optional[host_name_ext] => String[1],
+  Optional[fast_index] => Boolean,
+  Optional[timezone] => String,
+  Optional[prom_host] => String[1],
+  Optional[prom_user] => String[1],
+  Optional[prom_password] => String[1],
 }]
 ```
-
