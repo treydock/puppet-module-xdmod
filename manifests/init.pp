@@ -218,6 +218,8 @@
 #   The path to supremm archive out
 # @param supremm_cron_summarize_command
 #   The path to summarize command for SUPREMM
+# @param supremm_cron_summarize_args
+#   Additional args to supremm summarize script
 # @param use_pcp
 #   Boolean that PCP should be used for SUPREMM
 # @param pcp_declare_method
@@ -398,6 +400,7 @@ class xdmod (
   Boolean $supremm_cron_index_archives = true,
   Stdlib::Absolutepath $supremm_archive_out_dir = '/dev/shm/supremm_test',
   Optional[Stdlib::Absolutepath] $supremm_cron_summarize_command = undef,
+  Optional[String[1]] $supremm_cron_summarize_args = undef,
 
   # SUPReMM compute
   Boolean $use_pcp                                = true,
@@ -538,7 +541,12 @@ class xdmod (
       } else {
         $threads = 1
       }
-      $cron_summarize_command = "/usr/bin/summarize_jobs.py -t ${threads} -q"
+      $summaize = [
+        '/usr/bin/summarize_jobs.py',
+        '-t', $threads, '-q',
+        $supremm_cron_summarize_args,
+      ].filter |$s| { $s =~ NotUndef }
+      $cron_summarize_command = $summaize.join(' ')
     }
   }
 
